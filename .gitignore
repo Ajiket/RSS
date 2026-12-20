@@ -3,3 +3,6 @@ appengine-generated/
 
 # Secrets
 .env
+
+# Generated test audio
+tts_test.wav
