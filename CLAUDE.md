@@ -22,7 +22,7 @@ Standing instructions from Ajiket for anyone (human or AI) working in this repo.
 3. Only then push to GitHub (code storage only).
 
 ## Hosting
-- Not decided. A free GitHub Pages workflow exists (`.github/workflows/deploy.yml`) but runs only if started by hand, and only after Ajiket approves.
+- Decided 20 Dec 2026: runs only on Ajiket's PC for now (localhost). A free GitHub Pages workflow exists (`.github/workflows/deploy.yml`) but runs only if started by hand, and only after Ajiket approves.
 - Local option: serve from the PC on home/shakha Wi-Fi.
 
 ## Privacy (DPDP Act 2023 and DPDP Rules 2025)
