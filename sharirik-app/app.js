@@ -113,10 +113,29 @@ async function renderPrayog(sectionId, prayogId) {
   );
 }
 
+function renderPrivacy() {
+  setHeader('गोपनीयता', '#/');
+  const status = el('p', { class: 'intro' });
+  show(
+    el('p', {}, el('strong', {}, 'यह app आपकी कोई निजी जानकारी नहीं लेता।')),
+    el('ul', { class: 'points' },
+      el('li', {}, 'नाम, फ़ोन नंबर, ईमेल या स्थान नहीं माँगा जाता।'),
+      el('li', {}, 'कोई खाता, विज्ञापन, analytics या tracking नहीं है।'),
+      el('li', {}, 'आपकी अभ्यास-प्रगति केवल इसी फ़ोन में सेव रहती है, कहीं भेजी नहीं जाती।')),
+    el('p', { class: 'intro' }, 'No personal data is collected. Progress stays only on this device.'),
+    el('button', {
+      class: 'primary',
+      onclick: () => { localStorage.removeItem(progress.key); status.textContent = 'आपका डेटा मिटा दिया गया।'; },
+    }, 'मेरा डेटा मिटाएँ'),
+    status
+  );
+}
+
 function route() {
   const [, sectionId, prayogId] = location.hash.split('/');
   window.scrollTo(0, 0);
-  if (prayogId) renderPrayog(sectionId, decodeURIComponent(prayogId));
+  if (sectionId === 'privacy') renderPrivacy();
+  else if (prayogId) renderPrayog(sectionId, decodeURIComponent(prayogId));
   else if (sectionId) renderSection(sectionId);
   else renderHome();
 }

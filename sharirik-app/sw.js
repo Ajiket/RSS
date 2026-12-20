@@ -1,5 +1,5 @@
 // Network first, falling back to cache, so content updates show up but the app still works offline.
-const CACHE = 'sharirik-v2';
+const CACHE = 'sharirik-v3';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'content/niyuddha.json'];
 
 self.addEventListener('install', e => {
