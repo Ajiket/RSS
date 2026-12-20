@@ -47,3 +47,6 @@ main { max-width: 640px; margin: 0 auto; padding: 1rem 1rem 3rem; }
 .primary.done { background: var(--done); }
 .progress { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: .3rem 0 1rem; }
 .progress span { display: block; height: 100%; background: var(--done); }
+.points { list-style: none; padding-left: 0; }
+.points li { margin-bottom: .6rem; }
+.source { color: var(--muted); font-size: .8rem; margin-top: 2rem; }

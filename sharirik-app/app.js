@@ -30,8 +30,12 @@ function el(tag, attrs = {}, ...children) {
     else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
     else node.setAttribute(k, v);
   }
-  for (const c of children.flat()) if (c != null) node.append(c);
+  for (const c of children.flat(Infinity)) if (c != null) node.append(c);
   return node;
+}
+
+function show(...nodes) {
+  view.replaceChildren(...nodes.flat(Infinity).filter(n => n != null));
 }
 
 async function load(sectionId) {
@@ -51,7 +55,7 @@ function setHeader(title, backTo) {
 
 function renderHome() {
   setHeader('शारीरिक अभ्यासक्रम');
-  view.replaceChildren(
+  show(
     el('p', { class: 'intro' }, 'विषय चुनें'),
     el('ul', { class: 'list' }, SECTIONS.map(s => el('li', {},
       el('button', {
@@ -66,9 +70,9 @@ async function renderSection(sectionId) {
   const all = data.parts.flatMap(p => p.prayog);
   const done = all.filter(p => progress.has(`${sectionId}/${p.id}`)).length;
   setHeader(data.title, '#/');
-  view.replaceChildren(
+  show(
     data.intro ? el('p', { class: 'intro' }, data.intro) : null,
-    all.length ? el('div', {}, `अभ्यास पूरा: ${done} / ${all.length}`,
+    all.length ? el('div', {}, `पूरा हुआ: ${done} / ${all.length}`,
       el('div', { class: 'progress' }, el('span', { style: `width:${(done / all.length) * 100}%` }))) : null,
     data.parts.map(part => el('section', {},
       el('h2', {}, part.title),
@@ -76,7 +80,8 @@ async function renderSection(sectionId) {
       el('ul', { class: 'list' }, part.prayog.map(p => el('li', {},
         el('button', { class: 'item', onclick: () => { location.hash = `#/${sectionId}/${p.id}`; } },
           el('span', {}, p.name, p.short ? el('span', { class: 'sub' }, p.short) : null),
-          progress.has(`${sectionId}/${p.id}`) ? el('span', { class: 'tick' }, '✓') : null))))))
+          progress.has(`${sectionId}/${p.id}`) ? el('span', { class: 'tick' }, '✓') : null)))))),
+    data.source ? el('p', { class: 'source' }, data.source) : null
   );
 }
 
@@ -92,13 +97,16 @@ async function renderPrayog(sectionId, prayogId) {
   const doneBtn = el('button', {
     class: 'primary' + (progress.has(key) ? ' done' : ''),
     onclick: () => { progress.toggle(key); renderPrayog(sectionId, prayogId); },
-  }, progress.has(key) ? '✓ अभ्यास हो गया' : 'आज अभ्यास किया');
-  view.replaceChildren(
+  }, progress.has(key) ? '✓ हो गया' : (p.steps?.length ? 'अभ्यास किया' : 'पढ़ लिया'));
+  show(
     p.short ? el('p', { class: 'intro' }, p.short) : null,
     p.image ? el('div', { class: 'figure' }, el('img', { src: p.image, alt: p.name })) : null,
     p.audio ? el('audio', { controls: '', src: p.audio, preload: 'none' }) : null,
-    el('h2', {}, 'कैसे करें'),
-    el('ol', { class: 'steps' }, p.steps.map(s => el('li', {}, s))),
+    p.position ? el('p', {}, el('strong', {}, 'स्थिति: '), p.position) : null,
+    (p.text || []).map(t => el('p', {}, t)),
+    p.points?.length ? el('ul', { class: 'points' }, p.points.map(t => el('li', {}, t))) : null,
+    p.steps?.length ? el('h2', {}, p.stepsTitle || 'कैसे करें') : null,
+    p.steps?.length ? el('ol', { class: 'steps' }, p.steps.map(s => el('li', {}, s))) : null,
     box('tip', 'ध्यान रखें', p.tips),
     box('warn', 'आम गलतियाँ', p.mistakes),
     doneBtn
