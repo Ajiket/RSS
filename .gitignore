@@ -3,3 +3,9 @@ appengine-generated/
 
 # Secrets
 .env
+
+# Generated test audio
+tts_test.wav
+
+# Source booklets (personal use only, never commit)
+*.pdf
