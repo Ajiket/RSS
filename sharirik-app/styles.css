@@ -1,0 +1,49 @@
+:root {
+  --saffron: #e8721c;
+  --bg: #fffaf4;
+  --card: #ffffff;
+  --text: #2a1d12;
+  --muted: #7a6553;
+  --line: #f0e2d2;
+  --done: #2e7d32;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #17120e; --card: #221b15; --text: #f5ece3; --muted: #b9a593; --line: #3a2e24; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Noto Sans Devanagari", "Mangal", system-ui, sans-serif;
+  font-size: 18px; line-height: 1.6;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .5rem;
+  padding: calc(env(safe-area-inset-top) + .6rem) 1rem .6rem; background: var(--saffron); color: #fff;
+}
+.topbar h1 { font-size: 1.15rem; margin: 0; font-weight: 600; }
+.back { background: none; border: 0; color: #fff; font-size: 2rem; line-height: 1; padding: 0 .4rem; cursor: pointer; }
+main { max-width: 640px; margin: 0 auto; padding: 1rem 1rem 3rem; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.item {
+  display: flex; align-items: center; gap: .75rem; width: 100%; text-align: left;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: .9rem 1rem; color: inherit; font: inherit; cursor: pointer;
+}
+.item .sub { display: block; color: var(--muted); font-size: .9rem; }
+.item .tick { margin-left: auto; color: var(--done); font-size: 1.3rem; }
+.soon { opacity: .55; cursor: default; }
+.intro { color: var(--muted); margin-top: 0; }
+.steps { padding-left: 1.4rem; }
+.steps li { margin-bottom: .6rem; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem; margin: 1rem 0; }
+.box h3 { margin: 0 0 .3rem; font-size: 1rem; }
+.box.warn { border-left: 4px solid #c62828; }
+.box.tip { border-left: 4px solid var(--saffron); }
+.figure img { width: 100%; border-radius: 12px; }
+.primary {
+  display: block; width: 100%; margin-top: 1.2rem; padding: .9rem; border: 0; border-radius: 14px;
+  background: var(--saffron); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+}
+.primary.done { background: var(--done); }
+.progress { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: .3rem 0 1rem; }
+.progress span { display: block; height: 100%; background: var(--done); }
